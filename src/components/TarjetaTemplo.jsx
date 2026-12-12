@@ -1,7 +1,10 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faLocationDot } from '@fortawesome/free-solid-svg-icons';
+import { obtenerUrlTemplo } from '../utils/googleMaps';
+
 function TarjetaTemplo({ templo }) {
-  // Construimos el enlace a partir del identificador de Wikidata
-  const idWikidata = templo.id.split('/').pop();
-  const enlaceWikidata = `https://www.wikidata.org/wiki/${idWikidata}`;
+  // Construimos el enlace a Google Maps
+  const enlaceGoogleMaps = obtenerUrlTemplo(templo);
 
   return (
     <article className="tarjeta">
@@ -23,11 +26,13 @@ function TarjetaTemplo({ templo }) {
         <p>Ubicación: Kyoto, Japón</p>
 
         <a
-          href={enlaceWikidata}
-          target="_blank"
-          rel="noreferrer"
+        href={enlaceGoogleMaps}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="enlace-maps"
         >
-          Consultar en Wikidata
+          <FontAwesomeIcon icon={faLocationDot} aria-hidden="true"/>
+          Ver ubicación en Google Maps
         </a>
       </div>
     </article>
@@ -35,3 +40,4 @@ function TarjetaTemplo({ templo }) {
 }
 
 export default TarjetaTemplo;
+

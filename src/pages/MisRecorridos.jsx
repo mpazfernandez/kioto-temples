@@ -7,6 +7,10 @@ import Footer from '../components/Footer';
 import { obtenerRecorridos } from '../firebase/recorridosService';
 import { obtenerNombresIntereses } from '../utils/obtenerCaracteristicas';
 
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faRoute } from '@fortawesome/free-solid-svg-icons';
+import { obtenerUrlRecorrido } from '../utils/googleMaps';
+
 export default function MisRecorridos({ userId }) {
   const [recorridos, setRecorridos] = useState([]);
   const [cargando, setCargando] = useState(true);
@@ -72,6 +76,10 @@ export default function MisRecorridos({ userId }) {
                 recorrido.intereses
               );
 
+              const enlaceGoogleMaps = obtenerUrlRecorrido(
+                recorrido.templos
+              );
+
               return (
                 <article
                   className="item-recorrido"
@@ -120,6 +128,20 @@ export default function MisRecorridos({ userId }) {
                         </ul>
 
                       </div>
+                    )}
+                    {enlaceGoogleMaps && (
+                      <a
+                        href={enlaceGoogleMaps}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="enlace-maps-guardado"
+                      >
+                        <FontAwesomeIcon
+                          icon={faRoute}
+                          aria-hidden="true"
+                        />
+                        Ver en Google Maps
+                      </a>
                     )}
 
                   </div>

@@ -10,6 +10,10 @@ import {
   eliminarRecorrido
 } from '../firebase/recorridosService';
 
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faRoute } from '@fortawesome/free-solid-svg-icons';
+import { obtenerUrlRecorrido } from '../utils/googleMaps';
+
 export default function EditarRecorrido({ userId }) {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -113,6 +117,8 @@ export default function EditarRecorrido({ userId }) {
 
   const primerTemplo = recorrido.templos?.[0];
 
+  const enlaceGoogleMaps = obtenerUrlRecorrido(recorrido.templos);
+
   return (
     <>
       <Navbar />
@@ -179,6 +185,21 @@ export default function EditarRecorrido({ userId }) {
                 </li>
               ))}
             </ol>
+
+            {enlaceGoogleMaps && (
+              <a
+                href={enlaceGoogleMaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="enlace-maps-guardado"
+              >
+                <FontAwesomeIcon
+                  icon={faRoute}
+                  aria-hidden="true"
+                />
+                Ver en Google Maps
+              </a>
+            )}
           </section>
 
           {error && <p role="alert">{error}</p>}

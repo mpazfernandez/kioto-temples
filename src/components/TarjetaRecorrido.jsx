@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { obtenerCaracteristicas } from '../utils/obtenerCaracteristicas';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faRoute } from '@fortawesome/free-solid-svg-icons';
+import { obtenerUrlRecorrido } from '../utils/googleMaps';
 
 export default function TarjetaRecorrido({
   recorrido,
@@ -8,6 +11,8 @@ export default function TarjetaRecorrido({
   guardado
 }) {
   const [desplegado, setDesplegado] = useState(false);
+
+  const enlaceGoogleMaps = obtenerUrlRecorrido(recorrido.templos);
 
   return (
     <article className="tarjeta-recorrido">
@@ -111,17 +116,34 @@ export default function TarjetaRecorrido({
               <strong>{recorrido.distanciaTotal} km</strong>
             </p>
 
-            <button
-              type="button"
-              onClick={() => onGuardar(recorrido)}
-              disabled={guardando || guardado}
-            >
-              {guardado
-                ? 'Recorrido guardado'
-                : guardando
-                  ? 'Guardando...'
-                  : 'Guardar recorrido'}
-            </button>
+            <div className="acciones-recorrido">
+              {enlaceGoogleMaps && (
+                <a
+                  href={enlaceGoogleMaps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="enlace-maps-recorrido"
+                >
+                  <FontAwesomeIcon
+                    icon={faRoute}
+                    aria-hidden="true"
+                  />
+                  Ver en Google Maps
+                </a>
+              )}
+
+              <button
+                type="button"
+                onClick={() => onGuardar(recorrido)}
+                disabled={guardando || guardado}
+              >
+                {guardado
+                  ? 'Recorrido guardado'
+                  : guardando
+                    ? 'Guardando...'
+                    : 'Guardar recorrido'}
+              </button>
+            </div>
           </div>
 
         </div>
