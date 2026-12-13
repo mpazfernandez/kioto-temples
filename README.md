@@ -17,6 +17,13 @@ Proyecto desarrollado para el Trabajo Práctico 2 de Desarrollo Frontend II (202
 - Persistencia en Cloud Firestore e identificación mediante autenticación anónima.
 - Interfaz adaptable a computadoras y dispositivos móviles.
 
+(NUEVAS)
+- Consulta de la ubicación individual de los templos en Google Maps.
+- Visualización de los recorridos completos con indicaciones
+  de desplazamiento a pie en Google Maps.
+- Acceso a Google Maps desde los recorridos sugeridos,
+  guardados y en edición.
+
 ## Tecnologías
 
 - React y Vite: interfaz y entorno de desarrollo.
@@ -25,6 +32,10 @@ Proyecto desarrollado para el Trabajo Práctico 2 de Desarrollo Frontend II (202
 - Lenis: desplazamiento suave.
 - CSS: estilos, adaptación responsive y animaciones.
 - GitHub y Vercel: control de versiones y despliegue.
+
+(NUEVAS)
+- Google Maps URLs: integración de ubicaciones e itinerarios.
+- Font Awesome: biblioteca de iconografía integrada en React.
 
 ## Instalación y ejecución
 
@@ -97,6 +108,16 @@ public/           Recursos públicos
 El catálogo se construyó a partir de información obtenida de Wikidata y posteriormente almacenada en Cloud Firestore. Los datos de arquitectura y jardines se complementan mediante una clasificación local en `src/data/caracteristicasTemplos.js`.
 
 Los recorridos se generan en función de los filtros seleccionados y las distancias geográficas calculadas a partir de las coordenadas de los templos. Las distancias son estimaciones en línea recta, no distancias peatonales ni indicaciones de navegación.
+
+## Integración de Google Maps
+
+La aplicación utiliza Google Maps URLs para generar enlaces dinámicos a partir de las coordenadas geográficas de los templos. Esta integración permite consultar tanto ubicaciones individuales como itinerarios completos, respetando el orden de las paradas establecido por el algoritmo de generación de recorridos.
+
+La lógica de construcción de los enlaces se centraliza en el archivo src/utils/googleMaps.js, permitiendo su reutilización en distintos componentes de la aplicación.
+
+Esta implementación no requiere claves de API, servicios de facturación ni modificaciones en la estructura de Cloud Firestore.
+
+Las distancias calculadas por Kioto Temples corresponden a distancias geográficas en línea recta mediante la fórmula de Haversine, mientras que Google Maps proporciona indicaciones de desplazamiento a pie según los caminos disponibles.
 
 ## Compilación y despliegue
 

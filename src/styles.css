@@ -1489,3 +1489,91 @@ html.lenis {
     transform: none;
   }
 }
+
+/* ========================================
+   19. INTEGRACIÓN GOOGLE MAPS
+======================================== */
+
+.contenido-tarjeta .enlace-maps {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.enlace-maps svg {
+  font-size: 0.85rem;
+}
+
+/* Acciones de los recorridos sugeridos */
+
+.acciones-recorrido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.enlace-maps-recorrido {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 15px;
+  border: 1px solid var(--color-marfil);
+  border-radius: 10px;
+
+  background-color: transparent;
+  color: var(--color-marfil);
+
+  font-family: var(--fuente-etiquetas);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.enlace-maps-recorrido:hover {
+  background-color: var(--color-marfil);
+  color: var(--color-oliva);
+}
+
+.enlace-maps-recorrido svg {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 450px) {
+  .acciones-recorrido {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Acciones de los recorridos guardados */
+
+.enlace-maps-guardado {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 20px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-bordo);
+
+  color: var(--color-bordo);
+  font-family: var(--fuente-etiquetas);
+  font-size: 0.63rem;
+  letter-spacing: 0.02em;
+
+  transition: opacity 0.2s ease;
+}
+
+.enlace-maps-guardado:hover {
+  opacity: 0.65;
+}
+
+.enlace-maps-guardado svg {
+  font-size: 0.85rem;
+}
